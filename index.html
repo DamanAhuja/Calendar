@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lifetime Calendar</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4caf50">
+
+  <!-- Firebase COMPAT SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKEKSfMnaZUyDbN8dgB70rOL84IywpWsY",
+      authDomain: "lifetime-calendar-4e8e6.firebaseapp.com",
+      projectId: "lifetime-calendar-4e8e6",
+      storageBucket: "lifetime-calendar-4e8e6.firebasestorage.app",
+      messagingSenderId: "1072819149546",
+      appId: "1:1072819149546:web:2693590f38827d2a67d593",
+      measurementId: "G-S0QPL8L1LD"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+  </script>
+</head>
+
+<body>
+
+  <!-- APP HEADER -->
+  <header class="app-header">
+  <div class="header-left">
+    <h1>Lifetime Calendar</h1>
+    <span id="currentGoal"></span>
+  </div>
+
+    <button id="logoutBtn" class="logout-btn">Log out</button>
+  </header>
+
+
+  <!-- AUTH VIEW -->
+  <div id="auth" class="auth-container">
+    <div class="auth-card">
+      <h1>Lifetime Calendar</h1>
+      <p class="subtitle">Mark the days you showed up.</p>
+
+      <input id="email" type="email" placeholder="Email address" />
+      <input id="password" type="password" placeholder="Password (min 6 chars)" />
+
+      <button id="forgotPasswordBtn" class="forgot-btn">
+        Forgot password?
+      </button>
+
+      <p id="authError" class="auth-error"></p>
+
+      <button id="loginBtn">Continue</button>
+
+      <p class="auth-note">
+        We’ll log you in or create your account automatically.
+      </p>
+    </div>
+  </div>
+
+  <!-- GOALS VIEW -->
+  <div id="goalsView" style="display:none;">
+  <div class="goals-view-container">
+    <div class="goals-view"></div>
+  </div>
+</div>
+
+  <!-- CALENDAR VIEW -->
+  <div id="calendarView" style="display:none;">
+  <div class="calendar-container">
+
+    <button id="backBtn" class="back-btn">← Back</button>
+
+    <div class="month-nav">
+      <button id="prevMonth">←</button>
+      <span id="monthLabel"></span>
+      <button id="nextMonth">→</button>
+    </div>
+
+    <div id="calendar"></div>
+
+    <div class="goal-actions">
+      <button id="resetGoalBtn">Clear dates</button>
+      <button id="deleteGoalBtn" class="danger">Delete goal</button>
+    </div>
+
+  </div>
+</div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
